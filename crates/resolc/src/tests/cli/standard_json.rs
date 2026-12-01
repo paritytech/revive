@@ -10,6 +10,7 @@ use crate::cli_utils::{
     execute_solc_with_stdin_input, PVM_BLOB_START, STANDARD_JSON_ALL_OUTPUTS_PATH,
     STANDARD_JSON_CONTRACTS_PATH, STANDARD_JSON_DEBUG_INFO_DEFAULT_PATH,
     STANDARD_JSON_DEBUG_INFO_EMPTY_PATH, STANDARD_JSON_EMPTY_OPTIMIZER_PATH,
+    STANDARD_JSON_EXPERIMENTAL_EVM_VERSION_PATH,
     STANDARD_JSON_FACTORY_DEPENDENCY_LIBRARIES_DETECT_PATH,
     STANDARD_JSON_FACTORY_DEPENDENCY_LIBRARIES_PATH,
     STANDARD_JSON_FACTORY_DEPENDENCY_OUTSIDE_OUTPUT_SELECTION_LIBRARIES_PATH,
@@ -1253,6 +1254,24 @@ fn optimizer_runs_input_setting() {
         ),
         "settings.optimizer.runs should change the optimized Yul IR"
     );
+}
+
+/// An experimental EVM version compiles with `settings.experimental` enabled.
+#[test]
+fn experimental_input_setting() {
+    let result = execute_resolc_with_stdin_input(
+        &[JSON_OPTION],
+        STANDARD_JSON_EXPERIMENTAL_EVM_VERSION_PATH,
+    );
+    assert_command_success(&result, "an experimental EVM version");
+    let output = to_solc_standard_json_output(&result.stdout);
+    assert_no_errors(&output);
+    assert!(bytecode_object(
+        &output,
+        TRANSIENT_COUNTER_SOURCE_PATH,
+        TRANSIENT_COUNTER_CONTRACT_NAME
+    )
+    .starts_with(PVM_BLOB_START));
 }
 
 /// The transient storage layout output is passed through from solc.

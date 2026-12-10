@@ -117,7 +117,7 @@ jobs:
             language: 'Solidity',
             sources: {
               'MyContract.sol': {
-                content: 'pragma solidity ^0.8.0; contract MyContract { function greet() public pure returns (string memory) { return \'Hello\'; } }',
+                content: 'pragma solidity >=0.8.0; contract MyContract { function greet() public pure returns (string memory) { return \'Hello\'; } }',
               },
             },
             settings: {

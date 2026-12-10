@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 contract Im {
     uint256 immutable i1 = 1;

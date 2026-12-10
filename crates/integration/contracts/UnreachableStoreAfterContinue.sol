@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract UnreachableStoreAfterContinue {
     fallback(bytes calldata) external returns (bytes memory) {
         for (uint256 i = 0; i < 1; i++) {

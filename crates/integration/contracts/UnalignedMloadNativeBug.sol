@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8.28;
+pragma solidity >=0.8.28;
 
 /// Soundness PoC (newyork heap optimization): a full-word `mload` at a
 /// non-word-aligned offset that overlaps a word the heap analysis classified

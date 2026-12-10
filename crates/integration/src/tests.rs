@@ -4900,7 +4900,7 @@ fn generative_solidity_fuzz() {
         let expr = gensol_expr(&mut st, depth);
         let name = format!("GenSol{program}");
         let src = format!(
-            "// SPDX-License-Identifier: MIT\npragma solidity ^0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
+            "// SPDX-License-Identifier: MIT\npragma solidity >=0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
         );
         let rel = format!("contracts/{name}.sol");
         std::fs::write(&rel, &src).expect("write generated sol");

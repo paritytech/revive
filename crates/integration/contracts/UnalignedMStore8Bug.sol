@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `mem_opt::optimize_statements` MStore8 handler only
 /// invalidates `memory_state[word_offset(offset)]`. An unaligned

@@ -101,7 +101,7 @@ jobs:
       - name: Basic Sanity Check
         run: |
           mkdir -p solc
-          curl -sSLo solc/soljson.js https://github.com/argotorg/solidity/releases/download/v0.8.39/soljson.js
+          curl -sSLo solc/soljson.js https://github.com/argotorg/solidity/releases/download/v0.9.0/soljson.js
           node -e "
           // Make sure to require './solc/soljson' and not 'solc/soljson' in order to use
           // the explicitly downloaded solc, rather than resolving an npm package potentially
@@ -117,7 +117,7 @@ jobs:
             language: 'Solidity',
             sources: {
               'MyContract.sol': {
-                content: 'pragma solidity ^0.8.0; contract MyContract { function greet() public pure returns (string memory) { return \'Hello\'; } }',
+                content: 'pragma solidity >=0.8.0; contract MyContract { function greet() public pure returns (string memory) { return \'Hello\'; } }',
               },
             },
             settings: {

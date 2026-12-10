@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Reproducer from paritytech/bugbounty_reports#214.
 contract FmpLiteralNotZero {

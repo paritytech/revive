@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: function parameter used only as `mload` offset gets
 /// silently narrowed from i256 to i64 by `narrow_function_params`. The

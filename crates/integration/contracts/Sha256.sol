@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity >=0.8.20;
 
 // SHA-256 whose round loop carries eight masked uint32 working variables.
 // This exercises the newyork loop-carried width join (narrow loop phis, rotates on narrow values) end to end.

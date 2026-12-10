@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8.20;
+pragma solidity >=0.8.20;
 
 /// Regression: at `-O3` (the `OptimizerSettings::cycles()` middle/back-end
 /// level used by the differential harness) LLVM proves the low 64 bits of

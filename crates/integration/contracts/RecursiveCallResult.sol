@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract RecursiveCallResult {
     uint256 public calls;
     function walk(uint256 d, uint256 a) internal returns (uint256 r) {

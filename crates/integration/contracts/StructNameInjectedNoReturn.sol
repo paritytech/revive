@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// A struct name containing an LLVM attribute marker.
 contract StructNameInjectedNoReturn {

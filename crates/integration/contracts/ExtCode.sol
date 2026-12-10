@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 contract ExtCode {
     function ExtCodeSize(address who) public view returns (uint ret) {

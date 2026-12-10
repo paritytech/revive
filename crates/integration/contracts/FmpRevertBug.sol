@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `heap_opt.rs::fmp_native_safe()` does NOT check
 /// `tainted_regions` or `escaping_regions`. A `revert(0, 96)` that

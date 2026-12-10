@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Use a non-zero call gas that works with call gas clipping but not with a truncate. 
 

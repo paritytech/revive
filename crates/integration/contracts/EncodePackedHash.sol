@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Probe: abi.encodePacked tight-packing of mixed-width values + keccak256
 /// (signature/CREATE2/mapping-key hashing). Must match EVM exactly.

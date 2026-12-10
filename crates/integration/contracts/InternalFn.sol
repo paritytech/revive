@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Regression test: contracts whose Yul IR generates internal helper functions
 // (e.g. abi_encode_string, extract_byte_array_length) that survive the newyork

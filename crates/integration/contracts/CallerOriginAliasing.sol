@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Differential guard against a latent soundness footgun in the codegen for
 // __revive_caller: before the fix the helper wrote its result through the

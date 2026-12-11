@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Regression test: sub-underflow result widened to uint256 must preserve EVM
 // modular semantics.

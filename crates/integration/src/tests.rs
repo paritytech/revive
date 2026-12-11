@@ -3027,12 +3027,12 @@ fn panic_outline_preserves_call() {
     run_differential(actions);
 }
 
-/// When the panic-pattern outliner truncates a branch's window, a pure
-/// binding it drops may still be referenced by the branch region's yield. The truncate must
-/// zero-rebind such values (mirroring eliminate_dead_code) or compilation fails the SSA validator.
+/// When the panic-pattern outliner replaces a panic in a branch, a pure binding between the
+/// panic's stores may still be referenced by the branch region's yield. The binding must stay
+/// defined or compilation fails the SSA validator.
 /// Compiling at all exercises the fix. See PanicOutlineYield.yul.
 #[test]
-fn panic_outline_yield_rescue() {
+fn panic_outline_yield() {
     let mut actions = instantiate_yul("contracts/PanicOutlineYield.yul", "PanicOutlineYield");
     for cond in [0u64, 1] {
         actions.push(Call {
@@ -4900,7 +4900,7 @@ fn generative_solidity_fuzz() {
         let expr = gensol_expr(&mut st, depth);
         let name = format!("GenSol{program}");
         let src = format!(
-            "// SPDX-License-Identifier: MIT\npragma solidity ^0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
+            "// SPDX-License-Identifier: MIT\npragma solidity >=0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
         );
         let rel = format!("contracts/{name}.sol");
         std::fs::write(&rel, &src).expect("write generated sol");
@@ -6410,6 +6410,153 @@ fn mload_dynamic_offset_msize() {
         "contracts/MloadDynamicOffsetMsize.yul",
         "MloadDynamicOffsetMsize",
     );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+#[test]
+fn data_copy_below_free_pointer() {
+    run_differential(instantiate_yul(
+        "contracts/DataCopyBelowFreePointer.yul",
+        "DataCopyBelowFreePointer",
+    ));
+}
+
+#[test]
+fn data_copy_zero_length() {
+    run_differential(instantiate_yul(
+        "contracts/DataCopyZeroLength.yul",
+        "DataCopyZeroLength",
+    ));
+}
+
+#[test]
+fn data_copy_overlapping_store() {
+    run_differential(instantiate_yul(
+        "contracts/DataCopyOverlappingStore.yul",
+        "DataCopyOverlappingStore",
+    ));
+}
+
+#[test]
+fn data_copy_in_branch_below_free_pointer() {
+    run_differential(instantiate_yul(
+        "contracts/DataCopyInBranchBelowFreePointer.yul",
+        "DataCopyInBranchBelowFreePointer",
+    ));
+}
+
+#[test]
+fn data_copy_over_bounded_free_pointer() {
+    run_differential(instantiate_yul(
+        "contracts/DataCopyOverBoundedFreePointer.yul",
+        "DataCopyOverBoundedFreePointer",
+    ));
+}
+
+#[test]
+fn store_before_break_with_unreachable_store() {
+    let mut actions = instantiate_solc_unoptimized(
+        "contracts/UnreachableStoreAfterBreak.sol",
+        "UnreachableStoreAfterBreak",
+    );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+#[test]
+fn store_before_continue_with_unreachable_store() {
+    let mut actions = instantiate_solc_unoptimized(
+        "contracts/UnreachableStoreAfterContinue.sol",
+        "UnreachableStoreAfterContinue",
+    );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The `return` sits in a loop because the simplifier drops code after a `leave` outside of one.
+#[test]
+fn store_before_leave_with_unreachable_store() {
+    let mut actions = instantiate_solc_unoptimized(
+        "contracts/UnreachableStoreAfterLeave.sol",
+        "UnreachableStoreAfterLeave",
+    );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// A binding inside the panic sequence is still used by unreachable code after the revert.
+#[test]
+fn unreachable_use_after_panic() {
+    let mut actions = instantiate_yul(
+        "contracts/UnreachableUseAfterPanic.yul",
+        "UnreachableUseAfterPanic",
+    );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    push_call(
+        &mut actions,
+        TestAddress::Instantiated(0),
+        hex!("0000000000000000000000000000000000000000000000000000000000000001").to_vec(),
+    );
+    run_differential(actions);
+}
+
+/// The loop body reuses an environment read from the panic sequence in the loop condition, so the
+/// outliner must keep that binding defined.
+#[test]
+fn panic_outline_condition_env_read() {
+    let mut actions = instantiate_yul(
+        "contracts/PanicOutlineConditionEnvRead.yul",
+        "PanicOutlineConditionEnvRead",
+    );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// A variable assigned in a bare block keeps the assigned value after the block.
+#[test]
+fn bare_block_assignment() {
+    let mut actions = instantiate_yul("contracts/BareBlockAssignment.yul", "BareBlockAssignment");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// A variable assigned in a bare block inside a loop body keeps the assigned value after the loop.
+#[test]
+fn bare_block_in_loop() {
+    let mut actions = instantiate_yul("contracts/BareBlockInLoop.yul", "BareBlockInLoop");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `break` must be kept.
+#[test]
+fn bare_block_break() {
+    let mut actions = instantiate_yul("contracts/BareBlockBreak.yul", "BareBlockBreak");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `continue` must be kept.
+#[test]
+fn bare_block_continue() {
+    let mut actions = instantiate_yul("contracts/BareBlockContinue.yul", "BareBlockContinue");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `leave` must be kept.
+#[test]
+fn bare_block_leave() {
+    let mut actions = instantiate_yul("contracts/BareBlockLeave.yul", "BareBlockLeave");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The code after the bare block never runs but reads `value`, so its definition must be kept.
+#[test]
+fn bare_block_revert() {
+    let mut actions = instantiate_yul("contracts/BareBlockRevert.yul", "BareBlockRevert");
     push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
     run_differential(actions);
 }

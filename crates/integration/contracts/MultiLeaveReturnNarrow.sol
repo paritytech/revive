@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: newyork's `narrow_function_returns` only inspects the
 /// function's fall-through `return_values`, ignoring values returned by EARLY

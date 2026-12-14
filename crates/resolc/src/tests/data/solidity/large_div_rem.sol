@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 contract LargeDivRem {
     function rem_2(int n) public pure returns (int q) {

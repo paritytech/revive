@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `simplify.rs::find_panic_pattern_backwards` walks
 /// backward from `revert(0, 0x24)` skipping every mstore whose offset

@@ -4900,7 +4900,7 @@ fn generative_solidity_fuzz() {
         let expr = gensol_expr(&mut st, depth);
         let name = format!("GenSol{program}");
         let src = format!(
-            "// SPDX-License-Identifier: MIT\npragma solidity ^0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
+            "// SPDX-License-Identifier: MIT\npragma solidity >=0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
         );
         let rel = format!("contracts/{name}.sol");
         std::fs::write(&rel, &src).expect("write generated sol");
@@ -5377,6 +5377,13 @@ fn loop_copy_descending_by_addition_onto_fmp_word() {
 #[test]
 fn loop_store_shifted_counter_on_fmp_word() {
     run_fmp_word_fixture("LoopStoreFmpShiftedCounter");
+}
+
+/// An `if` moves the loop counter from `0x80` to `0x20` and continues, so `post` steps it onto
+/// the free memory pointer before the store.
+#[test]
+fn loop_store_counter_changed_in_branch_on_fmp_word() {
+    run_fmp_word_fixture("LoopStoreFmpCounterChangedInBranch");
 }
 
 /// A copy whose length is a loop counter from `0x40` overwrites the first byte of the

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Regression test: factorial with uint8 parameter and uint64 result.
 // Bug: newyork pipeline doesn't revert for out-of-range uint8 parameter,

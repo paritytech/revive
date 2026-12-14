@@ -2,7 +2,7 @@
   "name": "revive",
   "private": true,
   "dependencies": {
-    "solc": ">=0.8.0 <=0.8.39"
+    "solc": ">=0.8.0 <=0.9.0"
   },
   "scripts": {
     "example:web": "http-server ./examples/web/",
@@ -19,6 +19,6 @@
     "http-server": "^14.1.1",
     "mocha": "^11.7.5",
     "prettier": "^3.8.2",
-    "terser": "^5.46.1"
+    "terser": "^5.51.3"
   }
 }

@@ -7,7 +7,7 @@ use crate::test_utils::{build_solidity, build_solidity_with_options, sources};
 
 pub const SEND_TEST_SOURCE: &str = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract SendExample {
     address payable public recipient;
@@ -24,7 +24,7 @@ contract SendExample {
 
 pub const TRANSFER_TEST_SOURCE: &str = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract TransferExample {
     address payable public recipient;
@@ -40,7 +40,7 @@ contract TransferExample {
 
 pub const TX_ORIGIN_TEST_SOURCE: &str = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract TxOriginExample {
     function isOriginSender() public view returns (bool) {

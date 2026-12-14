@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `mem_opt.rs` only updates `memory_state[word_offset]` when
 /// recording an mstore, where `word_offset = static_offset / 32 * 32`. An

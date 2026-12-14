@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.28;
+pragma solidity >=0.8.28;
 
 // Transient state variables shared through delegatecall: an EVM-bytecode proxy and a resolc
 // implementation (or the other way round) on the same pallet-revive chain.

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Probe: less-common panic codes' revert data must match EVM.
 contract PanicCodes {

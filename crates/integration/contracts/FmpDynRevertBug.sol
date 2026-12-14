@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: same shape as `FmpRevertBug` but with *dynamic*
 /// offset and length on the revert. The original `mark_escaping_range`

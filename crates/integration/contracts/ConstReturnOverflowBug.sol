@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `to_llvm.rs::get_or_create_return_block` (and the
 /// emit-revert sibling) call `context.xlen_type().const_int(const_offset,

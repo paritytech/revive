@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Probe: custom error revert data must match EVM (selector + ABI-encoded args)
 /// for edge-case argument values. Targets newyork's custom-error outlining.

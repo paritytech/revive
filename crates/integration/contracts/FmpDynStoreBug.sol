@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: `mem_opt::FmpPropagation::propagate_statements`
 /// tracks the known FMP value across statements. Its MStore handler

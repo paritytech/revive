@@ -6,7 +6,7 @@ use crate::test_utils::build_solidity_and_detect_missing_libraries;
 
 pub const CODE: &str = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 // A simple library with at least one external method
 library SimpleLibrary {

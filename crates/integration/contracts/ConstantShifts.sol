@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.20;
+pragma solidity >=0.8.20;
 
 // Constant shifts of a 32-bit value on both sides of the 64-bit boundary.
 // This exercises both the 64-bit `shl` path (operand width plus shift at most 64) and the word fallback.

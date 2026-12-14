@@ -7,7 +7,7 @@ use crate::test_utils::{build_solidity, build_yul, sources};
 fn codecopy_yul_runtime() {
     let code = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract FixedCodeCopy {
     function copyCode() public view returns (bytes memory) {
@@ -30,7 +30,7 @@ contract FixedCodeCopy {
 fn callcode_yul() {
     let solidity = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract CallcodeTest {
     function testCallcode(address target, bytes4 signature, uint256 inputValue) public returns (bool) {
@@ -82,7 +82,7 @@ object "ProgramCounter" {
 fn extcodecopy_yul() {
     let code = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract ExternalCodeCopy {
     function copyExternalCode(address target, uint256 codeSize) public view returns (bytes memory) {

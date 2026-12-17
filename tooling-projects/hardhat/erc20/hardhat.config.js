@@ -1,4 +1,3 @@
-require("@nomicfoundation/hardhat-toolbox");
 require("@parity/hardhat-polkadot");
 
 const RESOLC_PATH_ENV_NAME = "RESOLC_PATH";

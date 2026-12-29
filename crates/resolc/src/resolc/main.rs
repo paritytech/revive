@@ -171,7 +171,7 @@ fn main_inner(
     };
 
     let evm_version = match arguments.evm_version {
-        Some(evm_version) => Some(EVMVersion::try_from(evm_version.as_str())?),
+        Some(evm_version) => Some(evm_version.parse::<EVMVersion>()?),
         None => None,
     };
 

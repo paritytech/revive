@@ -1,4 +1,4 @@
-FROM rust:1.92.0 AS llvm-builder
+FROM rust:1.101.0 AS llvm-builder
 WORKDIR /opt/revive
 
 RUN apt update && \ 
@@ -24,7 +24,7 @@ ENV LLVM_SYS_231_PREFIX=/opt/revive/target-llvm/musl/target-final
 RUN make install-bin
 
 FROM alpine:latest
-ADD https://github.com/ethereum/solidity/releases/download/v0.8.33/solc-static-linux /usr/bin/solc
+ADD https://github.com/argotorg/solidity/releases/download/v0.9.0/solc-static-linux /usr/bin/solc
 COPY --from=resolc-builder /root/.cargo/bin/resolc /usr/bin/resolc
 
 RUN apk add --no-cache libc6-compat

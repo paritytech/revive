@@ -535,9 +535,6 @@ impl HeapAnalysis {
                     self.analyze_statements(&body.statements, in_function, is_root);
                     self.analyze_statements(&post.statements, in_function, is_root);
                 }
-                Statement::Block(region) => {
-                    self.analyze_statements(&region.statements, in_function, is_root);
-                }
                 _ => {}
             }
         }

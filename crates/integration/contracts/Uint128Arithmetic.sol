@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Regression test: arithmetic with uint128 types.
 // Bug: newyork pipeline produces wrong results for uint128 arithmetic with

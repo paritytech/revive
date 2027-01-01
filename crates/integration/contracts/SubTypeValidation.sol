@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 // Regression test: ABI parameter validation for sub-256-bit types.
 // Solidity 0.8+ reverts when a calldataload value exceeds the range of its

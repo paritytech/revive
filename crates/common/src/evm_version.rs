@@ -54,10 +54,10 @@ pub enum EVMVersion {
     Amsterdam,
 }
 
-impl TryFrom<&str> for EVMVersion {
-    type Error = anyhow::Error;
+impl std::str::FromStr for EVMVersion {
+    type Err = anyhow::Error;
 
-    fn try_from(value: &str) -> Result<Self, Self::Error> {
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
         Ok(match value {
             "homestead" => Self::Homestead,
             "tangerineWhistle" => Self::TangerineWhistle,

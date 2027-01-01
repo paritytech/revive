@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Half-constant variants of the operations in `DivisionArithmetics.sol`:
 /// one operand reaches the compiler as a literal, the other comes from

@@ -15,7 +15,7 @@
 
 */
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 contract Baseline {
     function baseline() public payable {}

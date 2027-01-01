@@ -1680,7 +1680,6 @@ impl<'ctx> Context<'ctx> {
         T: BasicType<'ctx>,
     {
         let argument_types: Vec<inkwell::types::BasicMetadataTypeEnum> = argument_types
-            .as_slice()
             .iter()
             .map(T::as_basic_type_enum)
             .map(inkwell::types::BasicMetadataTypeEnum::from)
@@ -1708,7 +1707,6 @@ impl<'ctx> Context<'ctx> {
         T: BasicType<'ctx>,
     {
         let argument_types: Vec<inkwell::types::BasicMetadataTypeEnum> = argument_types
-            .as_slice()
             .iter()
             .map(T::as_basic_type_enum)
             .map(inkwell::types::BasicMetadataTypeEnum::from)

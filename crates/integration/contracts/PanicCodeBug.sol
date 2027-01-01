@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
 
-pragma solidity ^0.8;
+pragma solidity >=0.8;
 
 /// Soundness PoC: the panic-pattern outliner in
 /// `simplify.rs::find_panic_pattern_backwards` extracts the panic code

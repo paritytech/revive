@@ -7,7 +7,7 @@ use crate::test_utils::{build_solidity, sources};
 fn yul() {
     let code = r#"
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 
 contract Test {
     function main() public view returns (uint) {

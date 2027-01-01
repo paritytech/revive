@@ -141,7 +141,7 @@ impl Build {
                     })
                     .collect();
                 let contract = contracts.get_mut(path.as_str()).expect("Always exists");
-                contract.build.bytecode = memory_buffer_linked.as_slice().to_vec();
+                contract.build.bytecode = memory_buffer_linked.to_vec();
                 contract.build.bytecode_hash = Some(bytecode_hash);
                 contract.build.assembly_text = Some(assembly_text);
                 contract.factory_dependencies_resolved = factory_dependencies_resolved;

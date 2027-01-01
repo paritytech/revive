@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: MIT
-pragma solidity ^0.8.0;
+pragma solidity >=0.8.0;
 contract PartialRangeCheck {
     function requireByteUnlessLarge(uint256 value) internal pure {
         if (value > 1000) return;

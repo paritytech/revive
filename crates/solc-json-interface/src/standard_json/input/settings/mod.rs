@@ -30,6 +30,9 @@ pub struct Settings {
     /// The target EVM version.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub evm_version: Option<revive_common::EVMVersion>,
+    /// Whether to enable the experimental solc features.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub experimental: Option<bool>,
     /// The linker library addresses.
     #[serde(default, skip_serializing_if = "Libraries::is_empty")]
     pub libraries: Libraries,
@@ -93,6 +96,7 @@ impl Settings {
     ) -> Self {
         Self {
             evm_version,
+            experimental: None,
             libraries,
             remappings,
             output_selection,

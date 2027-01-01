@@ -29,6 +29,12 @@ pub const SOLIDITY_DEBUG_INFO_NESTED_FUNCTION_PATH: &str =
 pub const SOLIDITY_REMAPPED_IMPORT_PATH: &str = "src/tests/data/solidity/remapped_import.sol";
 /// The Solidity contract importing the simple contract through an include path.
 pub const SOLIDITY_INCLUDED_IMPORT_PATH: &str = "src/tests/data/solidity/included_import.sol";
+/// The Solidity contract calling a library imported through an include path.
+pub const SOLIDITY_INCLUDED_LIBRARY_MAIN_PATH: &str =
+    "src/tests/data/solidity/included_library/main.sol";
+/// The include path holding the library with the source unit name `dependency/increment.sol`.
+pub const SOLIDITY_INCLUDED_LIBRARY_INCLUDE_PATH: &str =
+    "src/tests/data/solidity/included_library/include";
 /// The Solidity contract importing `target/Target.sol`, to be remapped to one of two directories.
 pub const SOLIDITY_REMAPPINGS_ORDER_MAIN_PATH: &str =
     "src/tests/data/solidity/remappings_order/main.sol";
@@ -259,6 +265,15 @@ pub const STANDARD_JSON_NO_OPTIMIZER_PATH: &str = "src/tests/data/standard_json/
 /// A standard JSON fixture with an empty `settings.optimizer` object.
 pub const STANDARD_JSON_EMPTY_OPTIMIZER_PATH: &str =
     "src/tests/data/standard_json/empty_optimizer.json";
+/// A standard JSON fixture with `settings.optimizer.runs` set to `1`.
+pub const STANDARD_JSON_OPTIMIZER_RUNS_LOW_PATH: &str =
+    "src/tests/data/standard_json/optimizer_runs_low.json";
+/// A standard JSON fixture with `settings.optimizer.runs` set to `1000000`.
+pub const STANDARD_JSON_OPTIMIZER_RUNS_HIGH_PATH: &str =
+    "src/tests/data/standard_json/optimizer_runs_high.json";
+/// A standard JSON fixture with the experimental `amsterdam` EVM version and `settings.experimental`.
+pub const STANDARD_JSON_EXPERIMENTAL_EVM_VERSION_PATH: &str =
+    "src/tests/data/standard_json/experimental_evm_version.json";
 /// A standard JSON fixture requesting the `transientStorageLayout` output.
 pub const STANDARD_JSON_TRANSIENT_STORAGE_LAYOUT_PATH: &str =
     "src/tests/data/standard_json/transient_storage_layout.json";

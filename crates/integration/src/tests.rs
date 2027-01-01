@@ -4900,7 +4900,7 @@ fn generative_solidity_fuzz() {
         let expr = gensol_expr(&mut st, depth);
         let name = format!("GenSol{program}");
         let src = format!(
-            "// SPDX-License-Identifier: MIT\npragma solidity ^0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
+            "// SPDX-License-Identifier: MIT\npragma solidity >=0.8;\ncontract {name} {{\n  function run(uint256 a, uint256 b, uint256 c, uint256 d) public pure returns (uint256) {{\n    return {expr};\n  }}\n  function runSigned(int256 a, int256 b, int256 c, int256 d) public pure returns (int256) {{\n    return {expr};\n  }}\n}}\n"
         );
         let rel = format!("contracts/{name}.sol");
         std::fs::write(&rel, &src).expect("write generated sol");
@@ -5377,6 +5377,13 @@ fn loop_copy_descending_by_addition_onto_fmp_word() {
 #[test]
 fn loop_store_shifted_counter_on_fmp_word() {
     run_fmp_word_fixture("LoopStoreFmpShiftedCounter");
+}
+
+/// An `if` moves the loop counter from `0x80` to `0x20` and continues, so `post` steps it onto
+/// the free memory pointer before the store.
+#[test]
+fn loop_store_counter_changed_in_branch_on_fmp_word() {
+    run_fmp_word_fixture("LoopStoreFmpCounterChangedInBranch");
 }
 
 /// A copy whose length is a loop counter from `0x40` overwrites the first byte of the
@@ -6502,6 +6509,54 @@ fn panic_outline_condition_env_read() {
         "contracts/PanicOutlineConditionEnvRead.yul",
         "PanicOutlineConditionEnvRead",
     );
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// A variable assigned in a bare block keeps the assigned value after the block.
+#[test]
+fn bare_block_assignment() {
+    let mut actions = instantiate_yul("contracts/BareBlockAssignment.yul", "BareBlockAssignment");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// A variable assigned in a bare block inside a loop body keeps the assigned value after the loop.
+#[test]
+fn bare_block_in_loop() {
+    let mut actions = instantiate_yul("contracts/BareBlockInLoop.yul", "BareBlockInLoop");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `break` must be kept.
+#[test]
+fn bare_block_break() {
+    let mut actions = instantiate_yul("contracts/BareBlockBreak.yul", "BareBlockBreak");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `continue` must be kept.
+#[test]
+fn bare_block_continue() {
+    let mut actions = instantiate_yul("contracts/BareBlockContinue.yul", "BareBlockContinue");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The store after the bare block never runs, so the store before the `leave` must be kept.
+#[test]
+fn bare_block_leave() {
+    let mut actions = instantiate_yul("contracts/BareBlockLeave.yul", "BareBlockLeave");
+    push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
+    run_differential(actions);
+}
+
+/// The code after the bare block never runs but reads `value`, so its definition must be kept.
+#[test]
+fn bare_block_revert() {
+    let mut actions = instantiate_yul("contracts/BareBlockRevert.yul", "BareBlockRevert");
     push_call(&mut actions, TestAddress::Instantiated(0), vec![0; 32]);
     run_differential(actions);
 }

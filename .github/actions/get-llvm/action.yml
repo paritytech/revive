@@ -111,7 +111,7 @@ runs:
       shell: bash
       run: |
         # Pass the authorization token to allow downloading draft release assets.
-        curl -sSLo llvm.tar.gz -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/octet-stream" ${{ steps.find.outputs.result }}
+        curl --fail -sSLo llvm.tar.gz -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/octet-stream" ${{ steps.find.outputs.result }}
 
     - name: unpack
       shell: bash

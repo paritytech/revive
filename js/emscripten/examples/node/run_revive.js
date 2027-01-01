@@ -6,7 +6,7 @@ const compilerStandardJsonInput = {
     "MyContract.sol": {
       content: `
           // SPDX-License-Identifier: UNLICENSED
-          pragma solidity ^0.8.0;
+          pragma solidity >=0.8.0;
           contract MyContract {
             function greet() public pure returns (string memory) {
               return "Hello";
